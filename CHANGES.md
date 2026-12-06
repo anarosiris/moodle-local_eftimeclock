@@ -2,7 +2,7 @@
 
 All notable changes to this plugin are listed here.
 
-## [Unreleased]
+## [0.5.2] - 2026-12-07
 
 ### Fixed
 - **Nothing is measured or acknowledged while somebody is logged in as a student.** During a "Log in as" session
