@@ -2,6 +2,14 @@
 
 All notable changes to this plugin are listed here.
 
+## [Unreleased]
+
+### Fixed
+- **Nothing is measured or acknowledged while somebody is logged in as a student.** During a "Log in as" session
+  the clock no longer stores time for the student, the measurement notice is not shown and pressing its button
+  stores nothing: the student still gets the notice, and acknowledges it, on their own next visit. The clock is
+  still shown in that session. Time already stored is not changed.
+
 ## [0.5.1] - 2026-11-25
 
 ### Fixed

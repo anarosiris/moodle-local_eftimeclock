@@ -67,6 +67,11 @@ class acknowledge_consent extends external_api {
         if (isguestuser() || !isloggedin()) {
             return ['acknowledged' => false];
         }
+        // Somebody using "Log in as" is not the student: the notice is never
+        // acknowledged on the student's behalf.
+        if (\core\session\manager::is_loggedinas()) {
+            return ['acknowledged' => false];
+        }
 
         set_user_preference('local_eftimeclock_consent', time(), $USER->id);
 

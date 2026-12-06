@@ -129,6 +129,11 @@ class record_time extends external_api {
         ) {
             return $nothing;
         }
+        // Somebody using "Log in as" is not the student: their time on the
+        // student's pages is never stored as the student's.
+        if (\core\session\manager::is_loggedinas()) {
+            return $nothing;
+        }
         // Clock off for this course (or the PRO suite measuring instead):
         // nothing is recorded, also for a tab opened before switching it off.
         if (!config::for_course($courseid)['enabled']) {

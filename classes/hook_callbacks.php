@@ -128,9 +128,12 @@ class hook_callbacks {
         $cmid = (int) $PAGE->context->instanceid;
         $html = '';
 
-        // Measurement notice (transparency), only once per user.
+        // Measurement notice (transparency), only once per user. Never during
+        // "Log in as": the notice is for the student, and only the student can
+        // acknowledge it (the clock is still shown).
         if (
             (bool) get_config('local_eftimeclock', 'showbanner')
+                && !\core\session\manager::is_loggedinas()
                 && !get_user_preferences('local_eftimeclock_consent', false, $USER->id)
         ) {
             $html .= self::banner_html();
