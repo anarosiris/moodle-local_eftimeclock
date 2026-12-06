@@ -154,7 +154,8 @@ final class loginas_test extends \advanced_testcase {
         $this->assertStringNotContainsString('id="etc-consent"', $html);
         $this->assertStringNotContainsString('local_eftimeclock_acknowledge_consent', $html);
         // The clock is still there for whoever looks at the page as the student.
-        $this->assertNotSame('', $html);
+        $this->assertStringContainsString('id="etc-widget"', $html);
+        $this->assertStringContainsString('local_eftimeclock_record_time', $html);
 
         $this->setUser($student);
         $html = $footer();
